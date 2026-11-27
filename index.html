@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dörtler Oto Cam</title>
+<meta name="description" content="Dörtler Oto Cam – Bağcılar Fevzi Çakmak'ta oto cam değişimi ve tamiri. Her gün 07:00–23:00 açık.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: tinted-glass hero with a windshield silhouette, then a tight service list, hours board and contact strip. Mobile-first, call button always in reach. */
+:root{
+  --bg:#f3f6f8;
+  --surface:#ffffff;
+  --ink:#0f1c24;
+  --muted:#52646f;
+  --line:#d5dee4;
+  --glass:#0a3d91;
+  --glass-2:#0091d5;
+  --amber:#ffc400;
+  --amber-ink:#1a1200;
+  --ok:#1f8a4c;
+  --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1419;--surface:#122029;--ink:#e6eef2;--muted:#9bb0bb;--line:#22343f;
+  --glass:#082f70;--glass-2:#0080c2;--amber:#ffcc1a;--amber-ink:#1a1200;--ok:#3cc47a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1419;--surface:#122029;--ink:#e6eef2;--muted:#9bb0bb;--line:#22343f;
+  --glass:#082f70;--glass-2:#0080c2;--amber:#ffcc1a;--amber-ink:#1a1200;--ok:#3cc47a;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--glass)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--glass);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{font-family:var(--font-display);font-weight:800;font-size:1.5rem;letter-spacing:.02em;text-decoration:none;text-transform:uppercase}
+.brand span{color:var(--amber)}
+nav{display:flex;gap:20px;font-weight:500}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1}
+@media (max-width:640px){nav{display:none}}
+
+/* Hero */
+.hero{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18),transparent 45%),linear-gradient(135deg,var(--glass) 0%,var(--glass-2) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:56px 64px}
+@media (max-width:800px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 44px;gap:28px}}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;text-transform:uppercase;margin-top:10px}
+.hero p{max-width:34em;color:#e4f2fa;margin:16px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:6px;font-weight:600;font-size:1.05rem;text-decoration:none;border:2px solid transparent}
+.btn-primary{background:var(--amber);color:var(--amber-ink)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.badge{display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:10px 14px}
+.badge b{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--amber);line-height:1;font-variant-numeric:tabular-nums}
+.badge span{font-size:.95rem;line-height:1.25;color:#fff}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:.95rem;color:#d3e3ea}
+.dot{width:10px;height:10px;border-radius:50%;background:#8aa}
+.dot.open{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.3)}
+.dot.closed{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.3)}
+.state{display:inline-block;background:#fff;border-radius:999px;padding:3px 12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+.state.open{color:#15803d}
+.state.closed{color:#dc2626}
+
+/* Windshield */
+.shield{width:100%;max-width:480px;justify-self:center}
+.shield svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,10,30,.45))}
+.shield .sweep{transform:translateX(140px)}
+@media (prefers-reduced-motion:no-preference){
+  .shield .sweep{animation:sweep 5s ease-in-out infinite}
+  @keyframes sweep{0%,55%{transform:translateX(0)}100%{transform:translateX(600px)}}
+}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:1fr 1.7fr;gap:16px}
+@media (max-width:760px){.gallery{grid-template-columns:1fr}}
+.gallery figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--line);min-width:0}
+.gallery img{display:block;width:100%;height:460px;object-fit:cover}
+.gallery figure:first-child img{object-position:center 40%}
+@media (max-width:760px){.gallery img{height:auto;aspect-ratio:4/3}.gallery figure:first-child img{aspect-ratio:3/4}}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-weight:600;font-size:.95rem;color:#fff;background:rgba(5,20,45,.72);padding:8px 12px;border-radius:6px;width:fit-content;max-width:calc(100% - 24px)}
+
+/* Sections */
+section{padding-block:64px}
+@media (max-width:640px){section{padding-block:44px}}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(2rem,4.5vw,2.8rem);font-weight:700;text-transform:uppercase}
+.sec-head p{color:var(--muted);margin:0;max-width:40em}
+
+.svc.wide{grid-column:span 2}
+@media (max-width:520px){.svc.wide{grid-column:auto}}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media (max-width:860px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.services{grid-template-columns:1fr}}
+.svc{background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.svc svg{width:52px;height:52px;padding:10px;border-radius:12px;background:linear-gradient(135deg,var(--glass),var(--glass-2));color:var(--amber)}
+.svc:hover{background:color-mix(in srgb,var(--surface) 92%,var(--glass-2))}
+.svc h3{font-size:1.45rem;font-weight:700}
+.svc p{margin:0;color:var(--muted);font-size:.98rem}
+
+.why{background:var(--amber);color:var(--amber-ink)}
+.why .eyebrow{color:var(--amber-ink);opacity:.75}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+@media (max-width:860px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.why-grid{grid-template-columns:1fr}}
+.why-item{display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--amber-ink);padding-top:14px}
+.why-item strong{font-family:var(--font-display);font-size:1.35rem;font-weight:700}
+.why-item span{color:var(--amber-ink);opacity:.8;font-size:.97rem}
+
+/* Hours + contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;min-width:0}
+.panel h3{font-size:1.5rem;font-weight:700;text-transform:uppercase;margin-bottom:14px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours tr:last-child td{border-bottom:0}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--ok);font-weight:700}
+.hours tr.today td:first-child::after{content:" · bugün";font-weight:500;font-size:.85em}
+.info{display:flex;flex-direction:column;gap:18px}
+.info-row{display:flex;flex-direction:column;gap:2px}
+.label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.big{font-family:var(--font-display);font-size:1.9rem;font-weight:700;user-select:all;font-variant-numeric:tabular-nums}
+.copy{align-self:flex-start;margin-top:6px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.copy:hover{border-color:var(--muted)}
+.map-link{display:inline-flex;margin-top:6px;font-weight:600;color:var(--glass-2)}
+:root[data-theme="dark"] .map-link{color:var(--amber)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .map-link{color:var(--amber)}}
+
+footer{background:var(--glass);color:#b9cdd6;font-size:.92rem}
+footer .wrap{padding-block:28px 96px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* Mobile sticky call bar */
+.callbar{display:none}
+@media (max-width:640px){
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+    padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+  .callbar .btn{justify-content:center;padding:12px}
+  .callbar .wa{background:var(--glass-2);color:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Dörtler <span>Oto Cam</span></a>
+    <nav aria-label="Ana menü">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#neden">Neden Biz</a>
+      <a href="#dukkan">Dükkan</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Bağcılar · Fevzi Çakmak</div>
+        <h1>Oto camınız bizden sorulur</h1>
+        <p>29 yıllık ustadan ön cam değişimi, yan ve arka cam, fitil ve cam mekanizması işleri. Haftanın her günü 07:00–23:00 arası açığız.</p>
+        <div class="badges">
+          <div class="badge"><b>29</b><span>yıllık<br>usta</span></div>
+          <div class="badge"><b>1,5</b><span>saatte<br>ön cam</span></div>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="tel:+905324451529">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            0532 445 15 29
+          </a>
+          <a class="btn btn-ghost" href="https://wa.me/905324451529" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+        </div>
+        <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span class="state" id="state" hidden></span><span id="statusText">Her gün 07:00–23:00</span></div>
+      </div>
+
+      <div class="shield" aria-hidden="true">
+        <svg viewBox="0 0 400 240" fill="none">
+          <defs>
+            <linearGradient id="tint" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0b4f7a"/>
+              <stop offset=".22" stop-color="#2a86b8"/>
+              <stop offset=".24" stop-color="#7cc4e4"/>
+              <stop offset="1" stop-color="#bfe6f5"/>
+            </linearGradient>
+            <linearGradient id="glintGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.4" fill="#0a141a"/>
+            </pattern>
+            <clipPath id="glassClip">
+              <path d="M50 208 C130 219 270 219 350 208 L308 48 C245 31 155 31 92 48 Z"/>
+            </clipPath>
+          </defs>
+          <!-- black ceramic edge -->
+          <path d="M28 224 C120 237 280 237 372 224 L323 33 C250 14 150 14 77 33 Z" fill="#0a141a"/>
+          <!-- glass -->
+          <path d="M50 208 C130 219 270 219 350 208 L308 48 C245 31 155 31 92 48 Z" fill="url(#tint)"/>
+          <g clip-path="url(#glassClip)">
+            <!-- dotted fade along the edge -->
+            <path d="M50 208 C130 219 270 219 350 208 L308 48 C245 31 155 31 92 48 Z" stroke="url(#dots)" stroke-width="14"/>
+            <!-- static reflections -->
+            <path d="M120 40 L160 40 L100 220 L60 220 Z" fill="#fff" opacity=".10"/>
+            <path d="M172 40 L186 40 L126 220 L112 220 Z" fill="#fff" opacity=".08"/>
+            <!-- moving glint -->
+            <g transform="rotate(18 200 120)">
+              <rect class="sweep" x="-160" y="-80" width="70" height="400" fill="url(#glintGrad)"/>
+            </g>
+          </g>
+          <!-- mirror area -->
+          <path d="M178 30 L222 30 L227 72 L173 72 Z" fill="url(#dots)"/>
+          <path d="M184 30 L216 30 L219 60 L181 60 Z" fill="#0a141a"/>
+          <rect x="196" y="58" width="8" height="16" rx="2" fill="#0a141a"/>
+          <rect x="160" y="72" width="80" height="22" rx="9" fill="#0d1b22"/>
+          <rect x="165" y="76" width="70" height="14" rx="6" fill="#3b6f8c" opacity=".7"/>
+          <!-- wipers -->
+          <path d="M110 214 L212 162" stroke="#0a141a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M110 214 L128 206" stroke="#0a141a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M226 214 L328 162" stroke="#0a141a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M226 214 L244 206" stroke="#0a141a" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="hizmetler">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Hizmetler</div>
+        <h2>Ne yapıyoruz?</h2>
+        <p>Binek araç ve hafif ticari araçlar için cam ile ilgili tüm işler.</p>
+      </div>
+      <div class="services">
+        <div class="svc wide">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 7h18l4 18H3z"/></svg>
+          <h3>Ön cam değişimi</h3>
+          <p>Kırılan veya çatlayan ön camınız en geç 1,5 saatte değiştirilir.</p>
+        </div>
+        <div class="svc">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 22 L12 8 H27 V22 Z"/><path d="M5 22h22"/></svg>
+          <h3>Yan ve arka cam</h3>
+          <p>Kapı camları, kelebek camlar ve arka cam değişimi.</p>
+        </div>
+        <div class="svc">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10c6 0 6 4 12 4s6-4 12-4M4 18c6 0 6 4 12 4s6-4 12-4"/></svg>
+          <h3>Fitil değişimi</h3>
+          <p>Su ve rüzgâr alan, yıpranmış cam ve kapı fitillerinin yenilenmesi.</p>
+        </div>
+        <div class="svc">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 4v24M9 11l7-7 7 7M9 21l7 7 7-7"/></svg>
+          <h3>Cam mekanizması</h3>
+          <p>İnmeyen veya kalkmayan camlar için motor ve kriko onarımı.</p>
+        </div>
+        <div class="svc">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 26 L24 8"/><path d="M4 28h6"/><path d="M18 6l8 8"/></svg>
+          <h3>Silecek</h3>
+          <p>Aracınıza uygun silecek satışı ve yerinde takılması.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="neden">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Neden Dörtler Oto Cam</div>
+        <h2>Kapımız geç saate kadar açık</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><strong>29 yıllık usta</strong><span>Dükkanın sahibi, 29 yıllık tecrübesiyle işin başında.</span></div>
+        <div class="why-item"><strong>1,5 saatte ön cam</strong><span>Ön cam değişimi en geç 1,5 saatte teslim.</span></div>
+        <div class="why-item"><strong>Her gün açık</strong><span>Hafta sonu dahil, 07:00–23:00 arası hizmet.</span></div>
+        <div class="why-item"><strong>Google'da 4 / 5</strong><span>Müşterilerimizin değerlendirmeleriyle.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dukkan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Dükkana ait fotoğraflar</div>
+        <h2>Osmangazi Caddesi No:179</h2>
+        <p>Kırmızı "Oto Cam" tabelalı dükkanımıza aracınızla kapıya kadar gelebilirsiniz.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="dukkan.jpg" alt="Dörtler Oto Cam dükkanının dışarıdan görünüşü, kırmızı Oto Cam tabelası" width="737" height="1310" loading="lazy">
+          <figcaption>Dükkanın önü</figcaption>
+        </figure>
+        <figure>
+          <img src="camlar.jpg" alt="Dükkanda raflarda dizili araç ön ve yan camları" width="786" height="442" loading="lazy">
+        </figure>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">İletişim</div>
+        <h2>Gelin ya da arayın</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="panel">
+          <h3>Çalışma saatleri</h3>
+          <table class="hours" id="hours">
+            <tbody>
+              <tr data-d="1"><td>Pazartesi</td><td>07:00–23:00</td></tr>
+              <tr data-d="2"><td>Salı</td><td>07:00–23:00</td></tr>
+              <tr data-d="3"><td>Çarşamba</td><td>07:00–23:00</td></tr>
+              <tr data-d="4"><td>Perşembe</td><td>07:00–23:00</td></tr>
+              <tr data-d="5"><td>Cuma</td><td>07:00–23:00</td></tr>
+              <tr data-d="6"><td>Cumartesi</td><td>07:00–23:00</td></tr>
+              <tr data-d="0"><td>Pazar</td><td>07:00–23:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel info">
+          <div class="info-row">
+            <span class="label">Telefon</span>
+            <span class="big" id="phone">0532 445 15 29</span>
+            <button class="copy" type="button" id="copyBtn">Numarayı kopyala</button>
+          </div>
+          <div class="info-row">
+            <span class="label">Adres</span>
+            <span>Fevzi Çakmak Mah., Osmangazi Cd. No:179<br>34200 Bağcılar / İstanbul</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=D%C3%B6rtler+Oto+Cam+Osmangazi+Cd.+No%3A179+Ba%C4%9Fc%C4%B1lar" target="_blank" rel="noopener">Haritada aç →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dörtler Oto Cam · Bağcılar, İstanbul</span>
+    <span>Osmangazi Cd. No:179 · 0532 445 15 29</span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-primary" href="tel:+905324451529">Hemen ara</a>
+  <a class="btn wa" href="https://wa.me/905324451529" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  // Istanbul local time, regardless of viewer's timezone; re-checked every 30 s
+  var dayMap={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  var dot=document.getElementById('dot'), state=document.getElementById('state'), txt=document.getElementById('statusText');
+  function update(){
+    var parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var get = function(t){var p=parts.find(function(x){return x.type===t});return p?p.value:''};
+    var d = dayMap[get('weekday')], h = parseInt(get('hour'),10)%24, m = parseInt(get('minute'),10);
+    document.querySelectorAll('#hours tr').forEach(function(r){r.classList.toggle('today', r.getAttribute('data-d')==String(d));});
+    var mins = h*60+m, open = mins>=420 && mins<1380;
+    dot.className='dot '+(open?'open':'closed');
+    state.className='state '+(open?'open':'closed');
+    state.textContent=open?'Açık':'Kapalı';
+    state.hidden=false;
+    txt.textContent=open?'23:00\'e kadar':'07:00\'de açılıyor';
+  }
+  update();
+  setInterval(update,30000);
+
+  var btn=document.getElementById('copyBtn');
+  btn.addEventListener('click',function(){
+    var num='0532 445 15 29';
+    var done=function(){btn.textContent='Kopyalandı';setTimeout(function(){btn.textContent='Numarayı kopyala'},1800)};
+    var fallback=function(){var r=document.createRange();r.selectNodeContents(document.getElementById('phone'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Seçildi, kopyalayabilirsiniz';};
+    try{navigator.clipboard.writeText(num).then(done,fallback);}catch(e){fallback();}
+  });
+})();
+</script>
+</body>
+</html>
